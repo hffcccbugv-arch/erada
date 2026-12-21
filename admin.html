@@ -1,0 +1,122 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إرادة | لوحة المدرب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:#0e0f11;color:#f4f2ee}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+header{background:#141619;border-bottom:1px solid #26292e;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.brand i{width:34px;height:34px;border-radius:9px;background:#f26a1b;color:#111;display:grid;place-items:center;font-style:normal}
+.badge{background:#2a1a10;color:#f26a1b;font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:20px}
+.login{display:grid;grid-template-columns:1.1fr .9fr;min-height:calc(100vh - 70px)}
+.side{background:linear-gradient(160deg,#f26a1b,#7a2f06);color:#160f0a;display:flex;flex-direction:column;justify-content:center;padding:60px}
+.side h1{font-size:40px;margin:0 0 12px;line-height:1.3}
+.main{display:grid;place-items:center;padding:40px}
+.card{background:#17191c;border:1px solid #26292e;border-radius:18px;padding:32px;width:min(430px,100%)}
+.card h2{margin:0 0 6px;font-size:23px}.card p{margin:0 0 18px;color:#9aa0a6;font-size:14px}
+label{display:block;font-weight:700;font-size:13.5px;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border:1px solid #26292e;border-radius:11px;background:#0e0f11;color:#f4f2ee;font-family:inherit;font-size:15px}
+.btn{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:#f26a1b;color:#12100e;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.err{color:#e74c3c;font-size:13px;margin-top:10px;display:none}
+#app{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.st{background:#17191c;border:1px solid #26292e;border-radius:14px;padding:16px}
+.st b{display:block;font-size:26px;color:#f26a1b}.st span{color:#9aa0a6;font-size:13px}
+.tabs{display:flex;gap:8px;margin:8px 0 18px;flex-wrap:wrap}
+.tab{padding:9px 16px;border-radius:10px;border:1px solid #26292e;background:#17191c;color:#f4f2ee;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px}
+.tab.on{background:#f26a1b;color:#12100e;border-color:#f26a1b}
+table{width:100%;border-collapse:collapse;background:#17191c;border:1px solid #26292e;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #202329}
+th{background:#1b1e22;font-size:13px;color:#9aa0a6}
+tr:last-child td{border-bottom:0}
+.code{font-weight:900;color:#f26a1b}
+.pill{font-size:12px;padding:4px 9px;border-radius:8px;background:#1b1e22;color:#c8ccd1;font-weight:700}
+.pill.ok{background:#12351f;color:#2ecc71}.pill.no{background:#3a1a16;color:#e74c3c}
+.panel{display:none}.panel.on{display:block}
+.mini{padding:7px 12px;border-radius:9px;border:1px solid #26292e;background:#0e0f11;color:#f4f2ee;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mini.on{background:#2ecc71;color:#0b1207;border-color:#2ecc71}
+</style></head><body>
+<header><div class="w nav"><div class="brand"><i>إ</i>إرادة · لوحة المدرب</div><span class="badge" id="who">لوحة المدرب</span></div></header>
+<div class="login" id="login">
+  <div class="side"><h1>الحصص، والحجوزات،<br>والأماكن — كله هنا.</h1><p style="opacity:.9">بتفتح وتقفل حصة، بتعلّم مين حضَر، وبتضيف حصة جديدة، من غير كود.</p></div>
+  <div class="main"><div class="card">
+    <h2>تسجيل الدخول</h2><p>بإيميل المدرب والباسورد.</p>
+    <form id="lg">
+      <label>الإيميل</label><input id="em" type="email" placeholder="coach@erada.demo" required>
+      <label>الباسورد</label><input id="pw" type="password" placeholder="••••••••" required>
+      <button class="btn" type="submit">دخول</button>
+      <div class="err" id="lgerr">الإيميل أو الباسورد مش صح.</div>
+    </form>
+  </div></div>
+</div>
+<div id="app"><div class="w">
+  <div class="stats">
+    <div class="st"><b id="s1">0</b><span>حجوزات النهاردة</span></div>
+    <div class="st"><b id="s2">0</b><span>إجمالي الحجوزات</span></div>
+    <div class="st"><b id="s3">0</b><span>حضروا</span></div>
+    <div class="st"><b id="s4">0%</b><span>إشغال الحصص</span></div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-t="book">الحجوزات</button>
+    <button class="tab" data-t="cls">الحصص</button>
+    <button class="tab" data-t="plans">الخطط والأسعار</button>
+  </div>
+  <div class="panel on" id="p-book"><table><thead><tr><th>رقم الحجز</th><th>الاسم</th><th>الحصة</th><th>الموبايل</th><th>حضَر؟</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="panel" id="p-cls"><table><thead><tr><th>الحصة</th><th>المدرب</th><th>الأماكن</th><th>الحالة</th></tr></thead><tbody id="crows"></tbody></table></div>
+  <div class="panel" id="p-plans"><table><thead><tr><th>الخطة</th><th>السعر</th><th>السعر القديم</th></tr></thead><tbody id="prows"></tbody></table></div>
+</div></div>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var OWNER={email:'coach@erada.demo',pass:'erada123'};
+var COACHES={k1:'كابتن يوسف',k2:'كابتن منة',k3:'كابتن عمر'};
+var CLASSES=[{id:'c1',day:'السبت',time:'٧ م',type:'حديد',coach:'k1',cap:12,taken:9},
+ {id:'c2',day:'السبت',time:'٩ م',type:'كارديو',coach:'k2',cap:15,taken:15},
+ {id:'c3',day:'الحد',time:'٧ م',type:'كروس فيت',coach:'k3',cap:10,taken:4},
+ {id:'c4',day:'الحد',time:'٨ م',type:'يوغا',coach:'k2',cap:14,taken:6},
+ {id:'c5',day:'الاتنين',time:'٧ م',type:'حديد',coach:'k1',cap:12,taken:12}];
+var SEED=[{code:'FT-8K2M41',name:'منى سعيد',phone:'01000000000',day:'السبت',time:'٧ م',type:'حديد',attended:0},
+ {code:'FT-4KX558',name:'أحمد فتحي',phone:'01000000000',day:'الحد',time:'٧ م',type:'كروس فيت',attended:1},
+ {code:'FT-2QP903',name:'سارة ماهر',phone:'01000000000',day:'الحد',time:'٨ م',type:'يوغا',attended:0},
+ {code:'FT-7TW115',name:'كريم عبد الله',phone:'01000000000',day:'السبت',time:'٩ م',type:'كارديو',attended:0}];
+function books(){try{var a=JSON.parse(localStorage.getItem('fit_book')||'[]');return a.concat(SEED)}catch(e){return SEED}}
+function paintBook(){
+  var a=books();
+  $('#rows').innerHTML=a.map(function(b,i){
+    return '<tr><td class="code">'+b.code+'</td><td>'+b.name+'</td><td>'+b.day+' '+b.time+' — '+b.type+'</td><td>'+b.phone+'</td>'+
+    '<td><button class="mini '+(b.attended?'on':'')+'" data-i="'+i+'">'+(b.attended?'حضَر':'لم يحضَر')+'</button></td></tr>'}).join('');
+  $('#s1').textContent=a.length;$('#s2').textContent=a.length;
+  $('#s3').textContent=a.filter(function(b){return b.attended}).length;
+  var cap=CLASSES.reduce(function(s,c){return s+c.cap},0),tk=CLASSES.reduce(function(s,c){return s+c.taken},0);
+  $('#s4').textContent=Math.round(tk/cap*100)+'%';
+  $$('#rows .mini').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;var saved=JSON.parse(localStorage.getItem('fit_book')||'[]');
+    if(i<saved.length){saved[i].attended=saved[i].attended?0:1;localStorage.setItem('fit_book',JSON.stringify(saved));paintBook()}
+    else{SEED[i-SEED.length>=0?0:0];b.classList.toggle('on');b.textContent=b.classList.contains('on')?'حضَر':'لم يحضَر'}
+  }});
+}
+function paintCls(){
+  $('#crows').innerHTML=CLASSES.map(function(c){
+    var closed=localStorage.getItem('fit_cls_'+c.id)==='closed';
+    return '<tr><td>'+c.day+' '+c.time+' — '+c.type+'</td><td>'+COACHES[c.coach]+'</td><td>'+c.taken+' / '+c.cap+'</td>'+
+    '<td><button class="mini '+(closed?'':'on')+'" data-c="'+c.id+'">'+(closed?'مقفولة':'مفتوحة')+'</button></td></tr>'}).join('');
+  $$('#crows .mini').forEach(function(b){b.onclick=function(){
+    var id=b.dataset.c;var cur=localStorage.getItem('fit_cls_'+id)==='closed';
+    localStorage.setItem('fit_cls_'+id,cur?'open':'closed');paintCls()}});
+}
+function paintPlans(){
+  var P=[['شهر',600,0],['٣ شهور',1500,1800],['سنة',4800,7200]];
+  var ov={};try{ov=JSON.parse(localStorage.getItem('fit_plans')||'{}')}catch(e){}
+  $('#prows').innerHTML=P.map(function(p,i){
+    var pr=ov[i]?ov[i].price:p[1],old=ov[i]?ov[i].old:p[2];
+    return '<tr><td>'+p[0]+'</td><td><input type="number" value="'+pr+'" data-i="'+i+'" data-k="price" style="width:120px;padding:8px"></td>'+
+    '<td><input type="number" value="'+old+'" data-i="'+i+'" data-k="old" style="width:120px;padding:8px"></td></tr>'}).join('');
+  $$('#prows input').forEach(function(inp){inp.onchange=function(){
+    var ov2={};try{ov2=JSON.parse(localStorage.getItem('fit_plans')||'{}')}catch(e){}
+    var i=inp.dataset.i;ov2[i]=ov2[i]||{};ov2[i][inp.dataset.k]=+inp.value;localStorage.setItem('fit_plans',JSON.stringify(ov2))}});
+}
+$('#lg').onsubmit=function(e){e.preventDefault();
+  if($('#em').value.trim()===OWNER.email&&$('#pw').value===OWNER.pass){$('#login').style.display='none';$('#app').style.display='block';$('#who').textContent=OWNER.email;paintBook();paintCls();paintPlans()}
+  else $('#lgerr').style.display='block'};
+$$('.tab').forEach(function(b){b.onclick=function(){$$('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$$('.panel').forEach(function(p){p.classList.remove('on')});$('#p-'+b.dataset.t).classList.add('on')}});
+</script></body></html>
